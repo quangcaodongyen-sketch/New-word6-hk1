@@ -5,10 +5,9 @@ import { GoogleGenAI } from "@google/genai";
  * Hàm giải thích câu hỏi sử dụng Gemini 3 Flash
  */
 export const getAIExtraExplanation = async (question: string, answer: string, unit: string) => {
-  const apiKey = process.env.API_KEY;
-  if (!apiKey) return "AI explanation is unavailable.";
+  if (!process.env.API_KEY) return "AI explanation is unavailable.";
   
-  const ai = new GoogleGenAI({ apiKey });
+  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
   try {
     const response = await ai.models.generateContent({
       model: 'gemini-3-flash-preview',
@@ -25,10 +24,9 @@ export const getAIExtraExplanation = async (question: string, answer: string, un
  * Hàm tạo ảnh minh họa cho từ vựng trong câu hỏi
  */
 export const generateQuestionImage = async (prompt: string) => {
-  const apiKey = process.env.API_KEY;
-  if (!apiKey) return null;
+  if (!process.env.API_KEY) return null;
   
-  const ai = new GoogleGenAI({ apiKey });
+  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
   try {
     const response = await ai.models.generateContent({
       model: 'gemini-2.5-flash-image',
@@ -57,10 +55,9 @@ export const generateQuestionImage = async (prompt: string) => {
  * Hàm tạo ảnh thẻ AI sử dụng Gemini 3 Pro Image
  */
 export const beautifyPortrait = async (base64Image: string) => {
-  const apiKey = process.env.API_KEY;
-  if (!apiKey) return base64Image;
+  if (!process.env.API_KEY) return base64Image;
   
-  const ai = new GoogleGenAI({ apiKey });
+  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
   const cleanBase64 = base64Image.includes(',') ? base64Image.split(',')[1] : base64Image;
 
   try {
@@ -84,7 +81,7 @@ export const beautifyPortrait = async (base64Image: string) => {
     return base64Image;
   } catch (error: any) {
     console.error("Beautify Error:", error);
-    // Trả về lỗi để UI xử lý reset Key nếu cần
+    // Throw error if key selection is required
     if (error.message?.includes("Requested entity was not found")) {
       throw error;
     }
